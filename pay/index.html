@@ -373,10 +373,19 @@
       });
     });
 
-    function startTimer(expiresAtRaw) {
+  function startTimer(expiresAtRaw) {
       if (timerInterval) clearInterval(timerInterval);
-      const expiresSec = expiresAtRaw > 1e12 ? Math.floor(expiresAtRaw / 1000) : expiresAtRaw;
+      let expiresSec;
+      if (typeof expiresAtRaw === "number") {
+        expiresSec = expiresAtRaw > 1e12 ? Math.floor(expiresAtRaw / 1000) : expiresAtRaw;
+      } else {
+        expiresSec = Math.floor(new Date(expiresAtRaw).getTime() / 1000);
+      }
       const timerEl = document.getElementById("pay-timer");
+      if (!expiresSec || isNaN(expiresSec)) {
+        timerEl.innerText = "30:00";
+        return;
+      }
 
       function tick() {
         const diff = expiresSec - Math.floor(Date.now() / 1000);
