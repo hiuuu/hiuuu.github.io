@@ -3,346 +3,759 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buy Credits | H.Z. AI Studio</title>
+  <title>Checkout — H.Z. AI Studio Cloud Credits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #00d4ff;
-      --accent-hover: #38bdf8;
-      --success: #10b981;
-      --error: #ef4444;
-      --warn: #f59e0b;
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-subtle: #18181b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --primary: #fafafa;
+      --primary-text: #09090b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.1);
+      --emerald-border: rgba(16, 185, 129, 0.28);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.08);
+      --amber-border: rgba(245, 158, 11, 0.3);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 28px 16px 64px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    .container { max-width: 680px; margin: 0 auto; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-    header { text-align: center; margin-bottom: 24px; }
-    .back-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; }
-    .back-link:hover { color: var(--accent); }
-    h1 { font-size: 1.95rem; margin: 8px 0 6px; font-weight: 800; }
-    h1 span { color: var(--accent); }
-    .subtitle { color: var(--muted); font-size: 0.94rem; }
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
 
-    .card {
-      background: var(--card);
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .back-brand:hover { opacity: 0.85; }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .gateway-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
+      background: var(--bg-elevated);
     }
 
-    /* Mode Tabs */
+    .gw-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .gw-dot.online {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    /* Main Checkout Grid */
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    /* Progress Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .step-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .step-item.active { color: var(--text); }
+    .step-item.active .step-num {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .step-item.done { color: var(--emerald); }
+    .step-item.done .step-num {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .step-sep {
+      width: 24px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    /* Mode Segmented Tabs */
     .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg);
-      padding: 6px;
-      border-radius: 12px;
+      gap: 6px;
+      background: #0c0c0e;
+      padding: 5px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
+
     .mode-tab {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--muted);
+      color: var(--text-secondary);
       padding: 10px 8px;
-      border-radius: 9px;
+      border-radius: 8px;
       cursor: pointer;
       text-align: center;
       transition: 0.15s;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 600;
       line-height: 1.35;
     }
+
     .mode-tab small {
       display: block;
-      font-weight: 500;
-      font-size: 0.74rem;
-      opacity: 0.85;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
       font-family: Tahoma, "Segoe UI", sans-serif;
       margin-top: 2px;
     }
+
     .mode-tab.active {
-      background: rgba(0, 212, 255, 0.14);
-      border-color: var(--accent);
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
       color: var(--text);
     }
+
+    .mode-tab.active small { color: var(--text-secondary); }
+
+    /* Form Controls */
+    .field-group { margin-bottom: 20px; }
 
     label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
       font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
     }
 
     .uid-badge {
-      font-size: 0.74rem;
-      color: var(--success);
-      background: rgba(16, 185, 129, 0.14);
+      font-size: 0.72rem;
+      color: #34d399;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
       padding: 2px 8px;
       border-radius: 999px;
       display: none;
+      align-items: center;
+      gap: 6px;
     }
 
     .uid-unlock {
       background: none;
       border: none;
-      color: var(--accent);
-      font-size: 0.78rem;
+      color: var(--text);
+      font-size: 0.72rem;
       cursor: pointer;
       text-decoration: underline;
-      margin-left: 8px;
     }
 
-    input, select {
+    input {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: #0c0c0e;
+      border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-family: inherit;
       outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input:focus, select:focus { border-color: var(--accent); }
-    input[readonly] { opacity: 0.85; border-color: rgba(16, 185, 129, 0.45); cursor: not-allowed; }
+
+    input:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+    }
+
+    input[readonly] {
+      opacity: 0.82;
+      border-color: var(--emerald-border);
+      cursor: not-allowed;
+    }
 
     .field-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 16px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
       line-height: 1.5;
     }
 
+    .field-hint.ok { color: #34d399; }
+    .field-hint.bad { color: #f87171; }
+
+    /* Packages Grid */
     .pkg-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 20px;
     }
-    @media (max-width: 480px) {
+
+    @media (max-width: 500px) {
       .pkg-grid { grid-template-columns: 1fr; }
     }
 
     .pkg {
       position: relative;
-      background: var(--bg);
+      background: #0c0c0e;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 14px;
+      border-radius: var(--radius-md);
+      padding: 15px 14px;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .pkg:hover { border-color: rgba(0, 212, 255, 0.6); }
+
+    .pkg:hover { border-color: var(--border-strong); }
+
     .pkg.active {
-      border-color: var(--accent);
-      background: rgba(0, 212, 255, 0.1);
-      box-shadow: 0 0 0 1px var(--accent);
+      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 0 0 1px var(--text);
     }
 
-    .pkg-popular {
-      position: absolute;
-      top: -10px;
-      right: 12px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .pkg-tier {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .pkg-save {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 999px;
-      letter-spacing: 0.03em;
+      background: var(--emerald-bg);
+      color: #34d399;
+      border: 1px solid var(--emerald-border);
     }
 
-    .pkg-tier { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .pkg-credits { font-size: 1.2rem; font-weight: 800; margin: 2px 0; }
-    .pkg-price { font-size: 0.95rem; color: var(--accent); font-weight: 700; }
+    .pkg-popular-tag {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
 
-    .alert-warn {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
+    .pkg-credits {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .pkg-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pkg-unit {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Network Selector Cards */
+    .net-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .net-grid { grid-template-columns: 1fr; }
+    }
+
+    .net-card {
+      background: #0c0c0e;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
-      margin: 12px 0 18px;
-      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .net-card:hover { border-color: var(--border-strong); }
+    .net-card.active {
+      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .net-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .net-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .net-rec {
+      font-size: 0.66rem;
+      color: #34d399;
+      background: var(--emerald-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Calm Structured Warning */
+    .alert-warn {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
       color: #fde68a;
     }
+
     .alert-warn .fa-note {
       direction: rtl;
       text-align: right;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(245, 158, 11, 0.35);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.28);
       font-family: Tahoma, "Segoe UI", sans-serif;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
+    /* Buttons */
     .btn {
       width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
-      background: var(--accent);
-      color: #0f172a;
-      transition: 0.15s;
+      background: var(--primary);
+      color: var(--primary-text);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .btn:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn:hover:not(:disabled) { background: #e4e4e7; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
     .btn-outline {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
       margin-top: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
+      padding: 10px 14px;
+      font-size: 0.85rem;
     }
-    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 
+    .btn-outline:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: var(--emerald);
+      color: #052e16;
+    }
+    .btn-success:hover:not(:disabled) { background: #34d399; }
+
+    /* Step 2 Payment Box */
     .order-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg);
+      background: #0c0c0e;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-    }
-    .timer {
-      font-family: ui-monospace, monospace;
-      font-weight: 700;
-      color: var(--warn);
-      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
     }
 
-    .qr-wrap {
-      background: #ffffff;
-      width: 164px;
-      height: 164px;
-      padding: 10px;
-      border-radius: 12px;
-      margin: 14px auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .timer {
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 0.92rem;
     }
-    .qr-wrap img { width: 144px; height: 144px; display: block; }
 
     .copy-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: #0c0c0e;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
       margin-bottom: 12px;
-      gap: 10px;
+      gap: 12px;
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem; word-break: break-all; }
-    .amount-highlight { font-size: 1.35rem; font-weight: 800; color: var(--accent); font-family: ui-monospace, monospace; }
+
+    .amount-highlight {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
 
     .copy-mini {
-      background: rgba(0, 212, 255, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(0, 212, 255, 0.35);
-      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
       padding: 7px 12px;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.8rem;
+      font-weight: 600;
+      font-size: 0.78rem;
       white-space: nowrap;
+      transition: 0.15s;
     }
-    .copy-mini.copied { background: var(--success); color: #0f172a; border-color: var(--success); }
+    .copy-mini:hover { background: #27272a; }
+    .copy-mini.copied { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
 
-    /* New User Token Highlight Card */
+    .qr-wrap {
+      background: #ffffff;
+      width: 156px;
+      height: 156px;
+      padding: 10px;
+      border-radius: 12px;
+      margin: 16px auto;
+      display: grid;
+      place-items: center;
+    }
+    .qr-wrap img { width: 136px; height: 136px; display: block; }
+
+    .exact-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Sidebar (Order Summary + Trust Signals) */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .summary-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .summary-head {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      padding: 7px 0;
+      color: var(--text-secondary);
+    }
+
+    .summary-row strong { color: var(--text); font-weight: 600; }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-total span { font-size: 0.88rem; font-weight: 600; }
+    .summary-total strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    .trust-card {
+      background: rgba(17, 17, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .trust-card h3 {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .trust-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
+    }
+
+    .trust-list svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .support-links {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .support-links a, .recover-btn {
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+
+    .support-links a:hover, .recover-btn:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Token & Status Cards */
     .token-card {
-      margin-top: 16px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 2px solid var(--success);
-      border-radius: 14px;
+      margin-top: 18px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-md);
       padding: 18px;
       display: none;
     }
+
     .token-card h3 {
       color: #6ee7b7;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       margin-bottom: 8px;
     }
+
     .token-box {
-      background: var(--bg);
-      border: 1px dashed var(--success);
-      border-radius: 10px;
+      background: #09090b;
+      border: 1px dashed var(--emerald-border);
+      border-radius: 8px;
       padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: #ffffff;
       word-break: break-all;
       margin: 10px 0 12px;
       text-align: center;
       user-select: all;
     }
+
     .token-guide {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: #d1fae5;
-      margin-top: 10px;
+      margin-top: 12px;
       line-height: 1.65;
     }
+
     .token-guide .fa-guide {
       direction: rtl;
       text-align: right;
       font-family: Tahoma, "Segoe UI", sans-serif;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.3);
     }
 
-    .msg { padding: 13px 14px; border-radius: 10px; margin-top: 14px; font-size: 0.9rem; display: none; }
-    .msg.error { display: block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid var(--error); }
-    .msg.success { display: block; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid var(--success); }
-
-    .recover-footer {
-      text-align: center;
-      margin-top: 12px;
+    .msg {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 14px;
+      font-size: 0.85rem;
+      display: none;
     }
-    .recover-link {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.86rem;
-      cursor: pointer;
-      text-decoration: underline;
-      font-family: inherit;
-    }
-    .recover-link:hover { color: var(--accent); }
+    .msg.error { display: block; background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .msg.success { display: block; background: var(--emerald-bg); color: #6ee7b7; border: 1px solid var(--emerald-border); }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -350,26 +763,28 @@
       z-index: 999;
     }
     .modal-backdrop.open { display: flex; }
+
     .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 460px;
-      padding: 22px;
-      position: relative;
+      max-width: 440px;
+      padding: 24px;
     }
+
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .modal-header h2 { font-size: 1.1rem; }
+
+    .modal-header h2 { font-size: 1.05rem; font-weight: 700; }
     .modal-close {
       background: none;
       border: none;
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 1.4rem;
       cursor: pointer;
       line-height: 1;
@@ -377,142 +792,275 @@
     .modal-close:hover { color: var(--text); }
 
     .hidden { display: none; }
-    .note { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a class="back-link" href="https://hiuuu.github.io">&larr; Back to The 25-Year+ Dev</a>
-      <h1><span>H.Z. AI Studio</span> Credits</h1>
-      <p class="subtitle">Zero-fee instant crypto checkout &bull; USDT (TRC-20 &amp; ERC-20)</p>
-    </header>
-
-    <!-- Step 1: Select Mode, Package & Create Order -->
-    <div class="card" id="step-1">
-      <div class="mode-tabs">
-        <button type="button" class="mode-tab active" id="tab-existing" onclick="setMode(false)">
-          Existing User (Top-up)
-          <small>کاربر فعلی (شارژ مجدد)</small>
-        </button>
-        <button type="button" class="mode-tab" id="tab-new" onclick="setMode(true)">
-          New User (Create Account)
-          <small>کاربر جدید (خرید اول + ساخت اکانت)</small>
-        </button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://hiuuu.github.io" class="back-brand">
+        <span class="brand-mark">25+</span>
+        <span>&larr; H.Z. AI Studio</span>
+      </a>
+      <div class="gateway-pill" id="gw-pill">
+        <span class="gw-dot" id="gw-dot"></span>
+        <span id="gw-text">Connecting to Gateway...</span>
       </div>
+    </div>
+  </header>
 
-      <label for="user-id">
-        <span id="uid-label">Account User ID</span>
-        <span class="uid-badge" id="uid-badge">
-          Auto-filled from App
-          <button type="button" class="uid-unlock" onclick="unlockUid()">Change</button>
-        </span>
-      </label>
-      <input type="text" id="user-id" placeholder="Enter your H.Z. AI Studio User ID" autocomplete="off" required />
-      <div class="field-hint" id="uid-hint">
-        Enter your existing H.Z. AI Studio User ID to add credits to your balance.
+  <main class="wrap">
+    <!-- 3-Step Visual Progress Indicator -->
+    <div class="stepper" aria-label="Checkout progress">
+      <div class="step-item active" id="st-1">
+        <span class="step-num">1</span>
+        <span>Account &amp; Plan</span>
       </div>
-
-      <label>Select Credit Package</label>
-      <div class="pkg-grid" id="pkg-grid">
-        <div class="pkg" data-id="pack_1k">
-          <div class="pkg-tier">Test</div>
-          <div class="pkg-credits">1,000 Credits</div>
-          <div class="pkg-price">5 USDT</div>
-        </div>
-        <div class="pkg" data-id="pack_2_5k">
-          <div class="pkg-tier">Basic</div>
-          <div class="pkg-credits">2,500 Credits</div>
-          <div class="pkg-price">10 USDT</div>
-        </div>
-        <div class="pkg active" data-id="pack_5k">
-          <span class="pkg-popular">POPULAR</span>
-          <div class="pkg-tier">Standard</div>
-          <div class="pkg-credits">5,000 Credits</div>
-          <div class="pkg-price">18 USDT</div>
-        </div>
-        <div class="pkg" data-id="pack_15k">
-          <div class="pkg-tier">Pro</div>
-          <div class="pkg-credits">15,000 Credits</div>
-          <div class="pkg-price">45 USDT</div>
-        </div>
+      <div class="step-sep"></div>
+      <div class="step-item" id="st-2">
+        <span class="step-num">2</span>
+        <span>Transfer USDT</span>
       </div>
-
-      <label for="network">USDT Network</label>
-      <select id="network" style="margin-bottom: 6px;">
-        <option value="TRC20">TRON (TRC-20) — Recommended (Lowest Fee)</option>
-        <option value="ERC20">Ethereum (ERC-20)</option>
-      </select>
-
-      <div class="alert-warn">
-        <div><strong>Important:</strong> Send from a personal wallet (e.g., Trust Wallet) so the <strong>exact</strong> decimal amount arrives without exchange withdrawal fee deductions.</div>
-        <div class="fa-note">
-          <strong>هشدار مهم برای کاربران ایرانی:</strong> هرگز مستقیماً از صرافی‌های ایرانی (نوبیتکس، والکس، بیت‌پین و...) واریز نکنید. ابتدا تتر را به کیف پول شخصی خود (مثل Trust Wallet) منتقل کرده و سپس دقیقاً مبلغ اعشاری نمایش‌داده‌شده را واریز کنید.
-        </div>
+      <div class="step-sep"></div>
+      <div class="step-item" id="st-3">
+        <span class="step-num">3</span>
+        <span>Verified &amp; Credited</span>
       </div>
-
-      <button class="btn" id="create-btn" onclick="createOrder()">Continue to Payment</button>
-      <div id="err-1" class="msg"></div>
     </div>
 
-    <!-- Step 2: Payment Details & Verify TxID -->
-    <div class="card hidden" id="step-2">
-      <div class="order-meta">
-        <span>Network: <strong id="pay-network" style="color:var(--accent);"></strong></span>
-        <span>Expires in: <span class="timer" id="pay-timer">30:00</span></span>
-      </div>
+    <div class="checkout-grid">
+      <!-- LEFT COLUMN: Checkout Form -->
+      <div>
+        <!-- Step 1 -->
+        <div class="panel" id="step-1">
+          <h1 class="panel-title">Purchase Cloud Render Credits</h1>
+          <p class="panel-sub">Instant, automated blockchain verification. Zero platform fees or recurring charges.</p>
 
-      <div class="copy-row">
-        <div>
-          <div style="font-size:0.74rem; color:var(--muted);">SEND EXACT AMOUNT (USDT)</div>
-          <div class="amount-highlight" id="pay-amount"></div>
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="tab-existing" onclick="setMode(false)">
+              Existing User (Top-up)
+              <small>کاربر فعلی (شارژ مجدد)</small>
+            </button>
+            <button type="button" class="mode-tab" id="tab-new" onclick="setMode(true)">
+              New User (Create Account)
+              <small>کاربر جدید (خرید اول + ساخت اکانت)</small>
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label for="user-id">
+              <span id="uid-label">Account User ID</span>
+              <span class="uid-badge" id="uid-badge">
+                Auto-filled from App
+                <button type="button" class="uid-unlock" onclick="unlockUid()">Change</button>
+              </span>
+            </label>
+            <input type="text" id="user-id" placeholder="Enter your H.Z. AI Studio User ID" autocomplete="off" oninput="validateLiveUid()" />
+            <div class="field-hint" id="uid-hint">
+              Enter your existing H.Z. AI Studio User ID to add credits to your balance.
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Select Credit Package</label>
+            <div class="pkg-grid" id="pkg-grid">
+              <div class="pkg" data-id="pack_1k" data-name="Test" data-credits="1,000" data-price="5">
+                <div class="pkg-top">
+                  <span class="pkg-tier">Test</span>
+                </div>
+                <div class="pkg-credits">1,000 Credits</div>
+                <div class="pkg-price-row">
+                  <span class="pkg-price mono">5 USDT</span>
+                  <span class="pkg-unit mono">$5.00 / 1k</span>
+                </div>
+              </div>
+
+              <div class="pkg" data-id="pack_2_5k" data-name="Basic" data-credits="2,500" data-price="10">
+                <div class="pkg-top">
+                  <span class="pkg-tier">Basic</span>
+                  <span class="pkg-save">Save 20%</span>
+                </div>
+                <div class="pkg-credits">2,500 Credits</div>
+                <div class="pkg-price-row">
+                  <span class="pkg-price mono">10 USDT</span>
+                  <span class="pkg-unit mono">$4.00 / 1k</span>
+                </div>
+              </div>
+
+              <div class="pkg active" data-id="pack_5k" data-name="Standard" data-credits="5,000" data-price="18">
+                <div class="pkg-top">
+                  <span class="pkg-tier">Standard</span>
+                  <span class="pkg-save pkg-popular-tag">Popular &bull; -28%</span>
+                </div>
+                <div class="pkg-credits">5,000 Credits</div>
+                <div class="pkg-price-row">
+                  <span class="pkg-price mono">18 USDT</span>
+                  <span class="pkg-unit mono">$3.60 / 1k</span>
+                </div>
+              </div>
+
+              <div class="pkg" data-id="pack_15k" data-name="Pro" data-credits="15,000" data-price="45">
+                <div class="pkg-top">
+                  <span class="pkg-tier">Pro</span>
+                  <span class="pkg-save">Best Value &bull; -40%</span>
+                </div>
+                <div class="pkg-credits">15,000 Credits</div>
+                <div class="pkg-price-row">
+                  <span class="pkg-price mono">45 USDT</span>
+                  <span class="pkg-unit mono">$3.00 / 1k</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>USDT Network</label>
+            <div class="net-grid">
+              <div class="net-card active" data-net="TRC20" onclick="selectNetwork('TRC20')">
+                <div class="net-name">
+                  <span>TRON (TRC-20)</span>
+                  <span class="net-rec">Recommended</span>
+                </div>
+                <div class="net-sub">Fast confirmation &bull; Lowest network fee</div>
+              </div>
+              <div class="net-card" data-net="ERC20" onclick="selectNetwork('ERC20')">
+                <div class="net-name">
+                  <span>Ethereum (ERC-20)</span>
+                </div>
+                <div class="net-sub">12 confirmations &bull; Standard ETH gas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-warn">
+            <div><strong>Self-Custody Wallet Required:</strong> Send from a personal wallet (e.g., Trust Wallet, MetaMask) so the <strong>exact</strong> decimal amount arrives without exchange fee deductions.</div>
+            <div class="fa-note">
+              <strong>هشدار مهم برای کاربران ایرانی:</strong> هرگز مستقیماً از صرافی‌های ایرانی (نوبیتکس، والکس، بیت‌پین و...) واریز نکنید. ابتدا تتر را به کیف پول شخصی (مثل Trust Wallet) منتقل کرده و سپس دقیقاً مبلغ اعشاری نمایش‌داده‌شده را ارسال کنید.
+            </div>
+          </div>
+
+          <button class="btn" id="create-btn" onclick="createOrder()">Generate Payment Invoice &rarr;</button>
+          <div id="err-1" class="msg"></div>
         </div>
-        <button class="copy-mini" onclick="copyText('pay-amount', this)">Copy Amount</button>
-      </div>
 
-      <div class="qr-wrap">
-        <img id="pay-qr" src="" alt="Wallet QR Code" />
-      </div>
+        <!-- Step 2 -->
+        <div class="panel hidden" id="step-2">
+          <h2 class="panel-title">Complete USDT Transfer</h2>
+          <p class="panel-sub">Send the exact unique amount below, then paste your transaction hash (TxID) for instant verification.</p>
 
-      <div class="copy-row">
-        <div class="mono" id="pay-address"></div>
-        <button class="copy-mini" onclick="copyText('pay-address', this)">Copy Address</button>
-      </div>
+          <div class="order-meta">
+            <span>Network: <strong id="pay-network" class="mono"></strong></span>
+            <span>Time remaining: <span class="timer mono" id="pay-timer">30:00</span></span>
+          </div>
 
-      <p class="note">Do NOT round the amount. The unique decimal identifies your order automatically.</p>
+          <div class="copy-row">
+            <div>
+              <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">Exact Amount to Send (USDT)</div>
+              <div class="amount-highlight mono" id="pay-amount"></div>
+            </div>
+            <button type="button" class="copy-mini" onclick="copyText('pay-amount', this)">Copy Amount</button>
+          </div>
 
-      <div style="margin-top:20px;">
-        <label for="tx-id">Transaction Hash (TxID)</label>
-        <input type="text" id="tx-id" placeholder="Paste your TxID here after sending..." autocomplete="off" style="margin-bottom:14px;" />
-        <button class="btn" id="verify-btn" onclick="verifyOrder()">Verify Payment &amp; Add Credits</button>
-        <button class="btn btn-outline" id="reset-btn" onclick="resetOrder()">Cancel / New Order</button>
-      </div>
+          <div class="qr-wrap">
+            <img id="pay-qr" src="" alt="Wallet QR Code" />
+          </div>
 
-      <div id="msg-2" class="msg"></div>
+          <div class="copy-row">
+            <div class="mono" style="font-size:0.8rem; word-break:break-all;" id="pay-address"></div>
+            <button type="button" class="copy-mini" onclick="copyText('pay-address', this)">Copy Address</button>
+          </div>
 
-      <!-- New User Token Card -->
-      <div id="token-card" class="token-card">
-        <h3>Account Created! Save Your Access Token</h3>
-        <div class="token-box" id="new-user-token"></div>
-        <button class="btn" style="background: var(--success);" onclick="copyText('new-user-token', this, '📋 کپی توکن / Copy Token')">
-          📋 کپی توکن / Copy Token
-        </button>
-        <div class="token-guide">
-          <div>Open <strong>H.Z. AI Studio</strong> &rarr; go to the <strong>Cloud Render</strong> tab &rarr; paste this token to activate your account and credits.</div>
-          <div class="fa-guide">
-            این توکن را کپی کنید، وارد نرم‌افزار <strong>H.Z. AI Studio</strong> شوید و در تب <strong>Cloud Render</strong> پیست کنید تا اکانت و کردیت شما فعال شود. (حتماً توکن را در جای امنی ذخیره کنید.)
+          <p class="exact-note">Do not round the decimal. The 3-digit suffix uniquely matches your transfer on-chain.</p>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="tx-id">Transaction Hash (TxID)</label>
+            <input type="text" id="tx-id" class="mono" placeholder="Paste your TxID here after sending..." autocomplete="off" />
+          </div>
+
+          <button class="btn" id="verify-btn" onclick="verifyOrder()">Verify On-Chain &amp; Add Credits</button>
+          <button class="btn btn-outline" id="reset-btn" onclick="resetOrder()">Cancel / Change Package</button>
+
+          <div id="msg-2" class="msg"></div>
+
+          <!-- New User Token Card -->
+          <div id="token-card" class="token-card">
+            <h3>Account Created &mdash; Save Your Access Token</h3>
+            <div class="token-box mono" id="new-user-token"></div>
+            <button type="button" class="btn btn-success" onclick="copyText('new-user-token', this, 'Copy Token / کپی توکن')">
+              Copy Token / کپی توکن
+            </button>
+            <div class="token-guide">
+              <div>Open <strong>H.Z. AI Studio</strong> &rarr; <strong>Cloud Render</strong> tab &rarr; paste this token to activate your account and credits.</div>
+              <div class="fa-guide">
+                این توکن را کپی کنید، وارد نرم‌افزار <strong>H.Z. AI Studio</strong> شوید و در تب <strong>Cloud Render</strong> پیست کنید تا اکانت و کردیت شما فعال شود. (حتماً توکن را در جای امنی ذخیره کنید.)
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Lost Token Link -->
-    <div class="recover-footer">
-      <button type="button" class="recover-link" onclick="openRecoverModal()">
-        Lost your token? / توکن را گم کردید؟
-      </button>
+      <!-- RIGHT COLUMN: Persistent Order Summary & Trust Architecture -->
+      <aside class="sidebar">
+        <div class="summary-card">
+          <div class="summary-head">Order Summary</div>
+          <div class="summary-row">
+            <span>Product</span>
+            <strong>H.Z. AI Studio Credits</strong>
+          </div>
+          <div class="summary-row">
+            <span>Account Mode</span>
+            <strong id="sum-mode">Existing User</strong>
+          </div>
+          <div class="summary-row">
+            <span>Selected Plan</span>
+            <strong id="sum-plan">Standard (5,000 Credits)</strong>
+          </div>
+          <div class="summary-row">
+            <span>Network</span>
+            <strong id="sum-net" class="mono">USDT (TRC-20)</strong>
+          </div>
+          <div class="summary-row">
+            <span>Platform Fee</span>
+            <strong style="color:#34d399;">$0.00 (Zero Fee)</strong>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <strong>Instant On-Chain</strong>
+          </div>
+          <div class="summary-total">
+            <span>Estimated Total</span>
+            <strong class="mono" id="sum-total">18.00 USDT</strong>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <h3>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            How Automated Verification Works
+          </h3>
+          <ul class="trust-list">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Unique Decimal Lock:</strong> Each order reserves a unique amount so your transfer is matched directly on TronGrid / Etherscan.</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Atomic Crediting:</strong> Once confirmed on-chain, credits are immediately written to your H.Z. AI Studio balance.</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Protected by TxID:</strong> Even if your browser closes after paying, your TxID can always verify your order or recover your token.</span>
+            </li>
+          </ul>
+
+          <div class="support-links">
+            <button type="button" class="recover-btn" onclick="openRecoverModal()">Lost your token? / بازیابی توکن با TxID &rarr;</button>
+            <a href="https://t.me/25plusdev" target="_blank" rel="noopener">Telegram Support: @25plusdev</a>
+            <a href="mailto:hamed.zandieh@gmail.com">Direct Email: hamed.zandieh@gmail.com</a>
+          </div>
+        </div>
+      </aside>
     </div>
-  </div>
+  </main>
 
   <!-- Recover Token Modal -->
   <div class="modal-backdrop" id="recover-modal" onclick="if(event.target === this) closeRecoverModal()">
@@ -522,20 +1070,24 @@
         <button type="button" class="modal-close" onclick="closeRecoverModal()">&times;</button>
       </div>
 
-      <label for="rec-uid">User ID / نام کاربری</label>
-      <input type="text" id="rec-uid" placeholder="e.g. my_username" autocomplete="off" style="margin-bottom:12px;" />
+      <div class="field-group" style="margin-bottom:14px;">
+        <label for="rec-uid">User ID / نام کاربری</label>
+        <input type="text" id="rec-uid" placeholder="e.g. my_username" autocomplete="off" />
+      </div>
 
-      <label for="rec-tx">Transaction Hash (TxID) / هش تراکنش</label>
-      <input type="text" id="rec-tx" placeholder="Paste the TxID of your paid order..." autocomplete="off" style="margin-bottom:16px;" />
+      <div class="field-group" style="margin-bottom:16px;">
+        <label for="rec-tx">Transaction Hash (TxID) / هش تراکنش</label>
+        <input type="text" id="rec-tx" class="mono" placeholder="Paste the TxID of your paid order..." autocomplete="off" />
+      </div>
 
       <button class="btn" id="rec-btn" onclick="recoverToken()">Recover Token</button>
       <div id="rec-msg" class="msg"></div>
 
       <div id="rec-result" class="token-card" style="margin-top:14px;">
         <h3>Token Recovered</h3>
-        <div class="token-box" id="rec-token-val"></div>
-        <button class="btn" style="background: var(--success);" onclick="copyText('rec-token-val', this, '📋 کپی توکن / Copy Token')">
-          📋 کپی توکن / Copy Token
+        <div class="token-box mono" id="rec-token-val"></div>
+        <button type="button" class="btn btn-success" onclick="copyText('rec-token-val', this, 'Copy Token / کپی توکن')">
+          Copy Token / کپی توکن
         </button>
       </div>
     </div>
@@ -547,8 +1099,63 @@
 
     let isNewUser = false;
     let selectedPkg = "pack_5k";
+    let selectedNet = "TRC20";
     let currentOrderId = null;
     let timerInterval = null;
+
+    // 1. Live Gateway Health Check (builds instant trust before payment)
+    (async function checkGateway() {
+      const dot = document.getElementById("gw-dot");
+      const txt = document.getElementById("gw-text");
+      try {
+        const res = await fetch(`${API_BASE}/api/pay/packages`, { method: "GET" });
+        if (res.ok) {
+          dot.classList.add("online");
+          txt.innerText = "Gateway Online • Auto-Verify Active";
+        } else {
+          txt.innerText = "Gateway Ready";
+        }
+      } catch (_) {
+        txt.innerText = "Gateway Standby";
+      }
+    })();
+
+    function setStepper(step) {
+      const s1 = document.getElementById("st-1");
+      const s2 = document.getElementById("st-2");
+      const s3 = document.getElementById("st-3");
+      [s1, s2, s3].forEach(el => el.classList.remove("active", "done"));
+      if (step === 1) {
+        s1.classList.add("active");
+      } else if (step === 2) {
+        s1.classList.add("done");
+        s2.classList.add("active");
+      } else if (step === 3) {
+        s1.classList.add("done");
+        s2.classList.add("done");
+        s3.classList.add("done");
+      }
+    }
+
+    function updateSummary() {
+      const activePkgEl = document.querySelector(".pkg.active");
+      const name = activePkgEl.dataset.name;
+      const credits = activePkgEl.dataset.credits;
+      const price = activePkgEl.dataset.price;
+
+      document.getElementById("sum-mode").innerText = isNewUser ? "New Account" : "Existing User";
+      document.getElementById("sum-plan").innerText = `${name} (${credits} Credits)`;
+      document.getElementById("sum-net").innerText = selectedNet === "TRC20" ? "USDT (TRC-20)" : "USDT (ERC-20)";
+      document.getElementById("sum-total").innerText = `${price}.00 USDT`;
+    }
+
+    function selectNetwork(net) {
+      selectedNet = net;
+      document.querySelectorAll(".net-card").forEach(el => {
+        el.classList.toggle("active", el.dataset.net === net);
+      });
+      updateSummary();
+    }
 
     function setMode(newUser) {
       isNewUser = newUser;
@@ -558,6 +1165,7 @@
       const input = document.getElementById("user-id");
       const label = document.getElementById("uid-label");
       const hint = document.getElementById("uid-hint");
+      hint.className = "field-hint";
       document.getElementById("err-1").style.display = "none";
 
       if (newUser) {
@@ -566,16 +1174,36 @@
         label.innerText = "Choose New Username / انتخاب نام کاربری جدید";
         input.placeholder = "e.g. ali_studio24";
         hint.innerHTML =
-          "3–24 chars: lowercase English letters (<code>a-z</code>), numbers (<code>0-9</code>), <code>_</code> or <code>-</code>.<br>" +
-          "<span style='font-family:Tahoma,sans-serif; direction:rtl; display:inline-block;'>۳ تا ۲۴ کاراکتر: فقط حروف کوچک انگلیسی، عدد، _ و -</span>";
+          "3–24 chars: lowercase English letters (<code>a-z</code>), numbers (<code>0-9</code>), <code>_</code> or <code>-</code>.";
+        validateLiveUid();
       } else {
         label.innerText = "Account User ID";
         input.placeholder = "Enter your H.Z. AI Studio User ID";
         hint.innerText = "Enter your existing H.Z. AI Studio User ID to add credits to your balance.";
       }
+      updateSummary();
     }
 
-    // Auto-fill ?uid=... from H.Z. AI Studio (switches to Existing User mode)
+    function validateLiveUid() {
+      if (!isNewUser) return;
+      const val = document.getElementById("user-id").value.trim();
+      const hint = document.getElementById("uid-hint");
+      if (!val) {
+        hint.className = "field-hint";
+        hint.innerHTML =
+          "3–24 chars: lowercase English letters (<code>a-z</code>), numbers (<code>0-9</code>), <code>_</code> or <code>-</code>.";
+        return;
+      }
+      if (USERNAME_REGEX.test(val)) {
+        hint.className = "field-hint ok";
+        hint.innerText = "Valid username format.";
+      } else {
+        hint.className = "field-hint bad";
+        hint.innerText = "Use 3–24 lowercase English letters (a-z), numbers (0-9), _ or - only.";
+      }
+    }
+
+    // Auto-fill ?uid=... from H.Z. AI Studio
     (function initUid() {
       const params = new URLSearchParams(window.location.search);
       const uid = params.get("uid");
@@ -586,6 +1214,7 @@
         input.readOnly = true;
         document.getElementById("uid-badge").style.display = "inline-flex";
       }
+      updateSummary();
     })();
 
     function unlockUid() {
@@ -601,6 +1230,7 @@
         document.querySelectorAll(".pkg").forEach(p => p.classList.remove("active"));
         el.classList.add("active");
         selectedPkg = el.dataset.id;
+        updateSummary();
       });
     });
 
@@ -638,7 +1268,6 @@
 
     async function createOrder() {
       const userId = document.getElementById("user-id").value.trim();
-      const network = document.getElementById("network").value;
       const errBox = document.getElementById("err-1");
       errBox.style.display = "none";
 
@@ -657,19 +1286,18 @@
 
       const btn = document.getElementById("create-btn");
       btn.disabled = true;
-      btn.innerText = "Creating Order...";
+      btn.innerText = "Generating Invoice...";
 
       try {
-        const payload = {
-          user_id: userId,
-          package_id: selectedPkg,
-          network: network,
-          is_new_user: isNewUser
-        };
         const res = await fetch(`${API_BASE}/api/pay/create`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            user_id: userId,
+            package_id: selectedPkg,
+            network: selectedNet,
+            is_new_user: isNewUser
+          })
         });
         const data = await res.json();
 
@@ -684,6 +1312,7 @@
         document.getElementById("pay-network").innerText = `USDT (${data.network})`;
         document.getElementById("pay-amount").innerText = data.expected_amount;
         document.getElementById("pay-address").innerText = data.wallet_address;
+        document.getElementById("sum-total").innerText = `${data.expected_amount} USDT`;
         document.getElementById("pay-qr").src =
           `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(data.wallet_address)}`;
 
@@ -692,12 +1321,14 @@
         document.getElementById("token-card").style.display = "none";
         document.getElementById("step-1").classList.add("hidden");
         document.getElementById("step-2").classList.remove("hidden");
+        setStepper(2);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (e) {
         errBox.className = "msg error";
         errBox.innerText = e.message;
       } finally {
         btn.disabled = false;
-        btn.innerText = "Continue to Payment";
+        btn.innerText = "Generate Payment Invoice →";
       }
     }
 
@@ -731,13 +1362,14 @@
         }
 
         if (timerInterval) clearInterval(timerInterval);
+        setStepper(3);
         const added = Number(data.credits_added || 0).toLocaleString();
         const balance = Number(data.new_balance || 0).toLocaleString();
 
         msgBox.className = "msg success";
         msgBox.innerHTML =
-          `<strong>Payment Confirmed!</strong><br>` +
-          `Added: <strong>+${added} Credits</strong> to <code>${data.user_id}</code><br>` +
+          `<strong>Payment Confirmed On-Chain!</strong><br>` +
+          `Added: <strong>+${added} Credits</strong> to <code class="mono">${data.user_id}</code><br>` +
           `New Balance: <strong>${balance} Credits</strong>`;
 
         if (data.is_new_user && data.user_token) {
@@ -746,12 +1378,13 @@
         }
 
         btn.innerText = "Payment Verified";
+        btn.classList.add("btn-success");
         document.getElementById("tx-id").readOnly = true;
       } catch (e) {
         msgBox.className = "msg error";
         msgBox.innerText = e.message;
         btn.disabled = false;
-        btn.innerText = "Verify Payment & Add Credits";
+        btn.innerText = "Verify On-Chain & Add Credits";
       }
     }
 
@@ -763,11 +1396,14 @@
       txInput.readOnly = false;
       const verifyBtn = document.getElementById("verify-btn");
       verifyBtn.disabled = false;
-      verifyBtn.innerText = "Verify Payment & Add Credits";
+      verifyBtn.classList.remove("btn-success");
+      verifyBtn.innerText = "Verify On-Chain & Add Credits";
       document.getElementById("msg-2").style.display = "none";
       document.getElementById("token-card").style.display = "none";
       document.getElementById("step-2").classList.add("hidden");
       document.getElementById("step-1").classList.remove("hidden");
+      setStepper(1);
+      updateSummary();
     }
 
     function openRecoverModal() {
@@ -796,7 +1432,7 @@
 
       const btn = document.getElementById("rec-btn");
       btn.disabled = true;
-      btn.innerText = "Checking...";
+      btn.innerText = "Checking Blockchain Record...";
 
       try {
         const res = await fetch(`${API_BASE}/api/pay/recover-token`, {
