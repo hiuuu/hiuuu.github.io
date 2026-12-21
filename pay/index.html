@@ -30,7 +30,7 @@
 
     .container { max-width: 680px; margin: 0 auto; }
 
-    header { text-align: center; margin-bottom: 26px; }
+    header { text-align: center; margin-bottom: 24px; }
     .back-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; }
     .back-link:hover { color: var(--accent); }
     h1 { font-size: 1.95rem; margin: 8px 0 6px; font-weight: 800; }
@@ -43,6 +43,44 @@
       border-radius: 16px;
       padding: 24px;
       margin-bottom: 18px;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .mode-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .mode-tab small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.74rem;
+      opacity: 0.85;
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      margin-top: 2px;
+    }
+    .mode-tab.active {
+      background: rgba(0, 212, 255, 0.14);
+      border-color: var(--accent);
+      color: var(--text);
     }
 
     label {
@@ -82,11 +120,18 @@
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 0.95rem;
-      margin-bottom: 18px;
+      margin-bottom: 8px;
       outline: none;
     }
     input:focus, select:focus { border-color: var(--accent); }
     input[readonly] { opacity: 0.85; border-color: rgba(16, 185, 129, 0.45); cursor: not-allowed; }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
 
     .pkg-grid {
       display: grid;
@@ -105,7 +150,7 @@
       border-radius: 12px;
       padding: 16px 14px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
     .pkg:hover { border-color: rgba(0, 212, 255, 0.6); }
     .pkg.active {
@@ -136,7 +181,7 @@
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 18px;
+      margin: 12px 0 18px;
       font-size: 0.84rem;
       color: #fde68a;
     }
@@ -172,7 +217,7 @@
       padding: 10px 12px;
       font-size: 0.88rem;
     }
-    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 
     .order-meta {
       display: flex;
@@ -232,9 +277,104 @@
     }
     .copy-mini.copied { background: var(--success); color: #0f172a; border-color: var(--success); }
 
+    /* New User Token Highlight Card */
+    .token-card {
+      margin-top: 16px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 2px solid var(--success);
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+    }
+    .token-card h3 {
+      color: #6ee7b7;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .token-box {
+      background: var(--bg);
+      border: 1px dashed var(--success);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      color: #ffffff;
+      word-break: break-all;
+      margin: 10px 0 12px;
+      text-align: center;
+      user-select: all;
+    }
+    .token-guide {
+      font-size: 0.84rem;
+      color: #d1fae5;
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+    .token-guide .fa-guide {
+      direction: rtl;
+      text-align: right;
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+    }
+
     .msg { padding: 13px 14px; border-radius: 10px; margin-top: 14px; font-size: 0.9rem; display: none; }
     .msg.error { display: block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid var(--error); }
     .msg.success { display: block; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid var(--success); }
+
+    .recover-footer {
+      text-align: center;
+      margin-top: 12px;
+    }
+    .recover-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+    .recover-link:hover { color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      padding: 22px;
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { font-size: 1.1rem; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
 
     .hidden { display: none; }
     .note { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; }
@@ -248,16 +388,30 @@
       <p class="subtitle">Zero-fee instant crypto checkout &bull; USDT (TRC-20 &amp; ERC-20)</p>
     </header>
 
-    <!-- Step 1: Select Package & Create Order -->
+    <!-- Step 1: Select Mode, Package & Create Order -->
     <div class="card" id="step-1">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tab-existing" onclick="setMode(false)">
+          Existing User (Top-up)
+          <small>کاربر فعلی (شارژ مجدد)</small>
+        </button>
+        <button type="button" class="mode-tab" id="tab-new" onclick="setMode(true)">
+          New User (Create Account)
+          <small>کاربر جدید (خرید اول + ساخت اکانت)</small>
+        </button>
+      </div>
+
       <label for="user-id">
-        <span>Account User ID / Email</span>
+        <span id="uid-label">Account User ID</span>
         <span class="uid-badge" id="uid-badge">
           Auto-filled from App
           <button type="button" class="uid-unlock" onclick="unlockUid()">Change</button>
         </span>
       </label>
       <input type="text" id="user-id" placeholder="Enter your H.Z. AI Studio User ID" autocomplete="off" required />
+      <div class="field-hint" id="uid-hint">
+        Enter your existing H.Z. AI Studio User ID to add credits to your balance.
+      </div>
 
       <label>Select Credit Package</label>
       <div class="pkg-grid" id="pkg-grid">
@@ -285,7 +439,7 @@
       </div>
 
       <label for="network">USDT Network</label>
-      <select id="network">
+      <select id="network" style="margin-bottom: 6px;">
         <option value="TRC20">TRON (TRC-20) — Recommended (Lowest Fee)</option>
         <option value="ERC20">Ethereum (ERC-20)</option>
       </select>
@@ -329,27 +483,104 @@
 
       <div style="margin-top:20px;">
         <label for="tx-id">Transaction Hash (TxID)</label>
-        <input type="text" id="tx-id" placeholder="Paste your TxID here after sending..." autocomplete="off" />
+        <input type="text" id="tx-id" placeholder="Paste your TxID here after sending..." autocomplete="off" style="margin-bottom:14px;" />
         <button class="btn" id="verify-btn" onclick="verifyOrder()">Verify Payment &amp; Add Credits</button>
         <button class="btn btn-outline" id="reset-btn" onclick="resetOrder()">Cancel / New Order</button>
       </div>
 
       <div id="msg-2" class="msg"></div>
+
+      <!-- New User Token Card -->
+      <div id="token-card" class="token-card">
+        <h3>Account Created! Save Your Access Token</h3>
+        <div class="token-box" id="new-user-token"></div>
+        <button class="btn" style="background: var(--success);" onclick="copyText('new-user-token', this, '📋 کپی توکن / Copy Token')">
+          📋 کپی توکن / Copy Token
+        </button>
+        <div class="token-guide">
+          <div>Open <strong>H.Z. AI Studio</strong> &rarr; go to the <strong>Cloud Render</strong> tab &rarr; paste this token to activate your account and credits.</div>
+          <div class="fa-guide">
+            این توکن را کپی کنید، وارد نرم‌افزار <strong>H.Z. AI Studio</strong> شوید و در تب <strong>Cloud Render</strong> پیست کنید تا اکانت و کردیت شما فعال شود. (حتماً توکن را در جای امنی ذخیره کنید.)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lost Token Link -->
+    <div class="recover-footer">
+      <button type="button" class="recover-link" onclick="openRecoverModal()">
+        Lost your token? / توکن را گم کردید؟
+      </button>
+    </div>
+  </div>
+
+  <!-- Recover Token Modal -->
+  <div class="modal-backdrop" id="recover-modal" onclick="if(event.target === this) closeRecoverModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Recover Token / بازیابی توکن</h2>
+        <button type="button" class="modal-close" onclick="closeRecoverModal()">&times;</button>
+      </div>
+
+      <label for="rec-uid">User ID / نام کاربری</label>
+      <input type="text" id="rec-uid" placeholder="e.g. my_username" autocomplete="off" style="margin-bottom:12px;" />
+
+      <label for="rec-tx">Transaction Hash (TxID) / هش تراکنش</label>
+      <input type="text" id="rec-tx" placeholder="Paste the TxID of your paid order..." autocomplete="off" style="margin-bottom:16px;" />
+
+      <button class="btn" id="rec-btn" onclick="recoverToken()">Recover Token</button>
+      <div id="rec-msg" class="msg"></div>
+
+      <div id="rec-result" class="token-card" style="margin-top:14px;">
+        <h3>Token Recovered</h3>
+        <div class="token-box" id="rec-token-val"></div>
+        <button class="btn" style="background: var(--success);" onclick="copyText('rec-token-val', this, '📋 کپی توکن / Copy Token')">
+          📋 کپی توکن / Copy Token
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
     const API_BASE = "https://talkshow-gateway-997005639748.asia-south2.run.app";
+    const USERNAME_REGEX = /^[a-z0-9_-]{3,24}$/;
 
+    let isNewUser = false;
     let selectedPkg = "pack_5k";
     let currentOrderId = null;
     let timerInterval = null;
 
-    // Auto-fill ?uid=... from H.Z. AI Studio
+    function setMode(newUser) {
+      isNewUser = newUser;
+      document.getElementById("tab-existing").classList.toggle("active", !newUser);
+      document.getElementById("tab-new").classList.toggle("active", newUser);
+
+      const input = document.getElementById("user-id");
+      const label = document.getElementById("uid-label");
+      const hint = document.getElementById("uid-hint");
+      document.getElementById("err-1").style.display = "none";
+
+      if (newUser) {
+        input.readOnly = false;
+        document.getElementById("uid-badge").style.display = "none";
+        label.innerText = "Choose New Username / انتخاب نام کاربری جدید";
+        input.placeholder = "e.g. ali_studio24";
+        hint.innerHTML =
+          "3–24 chars: lowercase English letters (<code>a-z</code>), numbers (<code>0-9</code>), <code>_</code> or <code>-</code>.<br>" +
+          "<span style='font-family:Tahoma,sans-serif; direction:rtl; display:inline-block;'>۳ تا ۲۴ کاراکتر: فقط حروف کوچک انگلیسی، عدد، _ و -</span>";
+      } else {
+        label.innerText = "Account User ID";
+        input.placeholder = "Enter your H.Z. AI Studio User ID";
+        hint.innerText = "Enter your existing H.Z. AI Studio User ID to add credits to your balance.";
+      }
+    }
+
+    // Auto-fill ?uid=... from H.Z. AI Studio (switches to Existing User mode)
     (function initUid() {
       const params = new URLSearchParams(window.location.search);
       const uid = params.get("uid");
       if (uid && uid.trim()) {
+        setMode(false);
         const input = document.getElementById("user-id");
         input.value = uid.trim();
         input.readOnly = true;
@@ -373,7 +604,7 @@
       });
     });
 
-  function startTimer(expiresAtRaw) {
+    function startTimer(expiresAtRaw) {
       if (timerInterval) clearInterval(timerInterval);
       let expiresSec;
       if (typeof expiresAtRaw === "number") {
@@ -413,7 +644,14 @@
 
       if (!userId) {
         errBox.className = "msg error";
-        errBox.innerText = "Please enter your Account User ID / Email.";
+        errBox.innerText = "Please enter your User ID / Username.";
+        return;
+      }
+
+      if (isNewUser && !USERNAME_REGEX.test(userId)) {
+        errBox.className = "msg error";
+        errBox.innerText =
+          "Invalid username format. Use 3–24 characters: lowercase English letters (a-z), numbers (0-9), _ or - only.";
         return;
       }
 
@@ -422,16 +660,24 @@
       btn.innerText = "Creating Order...";
 
       try {
+        const payload = {
+          user_id: userId,
+          package_id: selectedPkg,
+          network: network,
+          is_new_user: isNewUser
+        };
         const res = await fetch(`${API_BASE}/api/pay/create`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            user_id: userId,
-            package_id: selectedPkg,
-            network: network
-          })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
+
+        if (res.status === 409) {
+          throw new Error(
+            "This username is already taken. Please choose another username (نام کاربری تکراری است، نام دیگری انتخاب کنید)."
+          );
+        }
         if (!res.ok) throw new Error(data.detail || "Failed to create order.");
 
         currentOrderId = data.order_id;
@@ -443,6 +689,7 @@
 
         if (data.expires_at) startTimer(data.expires_at);
 
+        document.getElementById("token-card").style.display = "none";
         document.getElementById("step-1").classList.add("hidden");
         document.getElementById("step-2").classList.remove("hidden");
       } catch (e) {
@@ -493,6 +740,11 @@
           `Added: <strong>+${added} Credits</strong> to <code>${data.user_id}</code><br>` +
           `New Balance: <strong>${balance} Credits</strong>`;
 
+        if (data.is_new_user && data.user_token) {
+          document.getElementById("new-user-token").innerText = data.user_token;
+          document.getElementById("token-card").style.display = "block";
+        }
+
         btn.innerText = "Payment Verified";
         document.getElementById("tx-id").readOnly = true;
       } catch (e) {
@@ -513,14 +765,65 @@
       verifyBtn.disabled = false;
       verifyBtn.innerText = "Verify Payment & Add Credits";
       document.getElementById("msg-2").style.display = "none";
+      document.getElementById("token-card").style.display = "none";
       document.getElementById("step-2").classList.add("hidden");
       document.getElementById("step-1").classList.remove("hidden");
     }
 
-    function copyText(id, btn) {
+    function openRecoverModal() {
+      document.getElementById("rec-msg").style.display = "none";
+      document.getElementById("rec-result").style.display = "none";
+      document.getElementById("recover-modal").classList.add("open");
+    }
+
+    function closeRecoverModal() {
+      document.getElementById("recover-modal").classList.remove("open");
+    }
+
+    async function recoverToken() {
+      const uid = document.getElementById("rec-uid").value.trim();
+      const tx = document.getElementById("rec-tx").value.trim();
+      const msgBox = document.getElementById("rec-msg");
+      const resBox = document.getElementById("rec-result");
+      msgBox.style.display = "none";
+      resBox.style.display = "none";
+
+      if (!uid || !tx) {
+        msgBox.className = "msg error";
+        msgBox.innerText = "Please enter both User ID and Transaction Hash (TxID).";
+        return;
+      }
+
+      const btn = document.getElementById("rec-btn");
+      btn.disabled = true;
+      btn.innerText = "Checking...";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/pay/recover-token`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: uid, tx_id: tx })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !data.user_token) {
+          throw new Error(data.detail || "No matching paid order found for this User ID and TxID.");
+        }
+
+        document.getElementById("rec-token-val").innerText = data.user_token;
+        resBox.style.display = "block";
+      } catch (e) {
+        msgBox.className = "msg error";
+        msgBox.innerText = e.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Recover Token";
+      }
+    }
+
+    function copyText(id, btn, fallbackLabel) {
       const txt = document.getElementById(id).innerText.trim();
       navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.innerText;
+        const old = fallbackLabel || btn.innerText;
         btn.innerText = "Copied!";
         btn.classList.add("copied");
         setTimeout(() => {
