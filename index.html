@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<!-- Favicon & Social Preview (Open Graph) -->
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <link rel="apple-touch-icon" href="/assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hiuuu.github.io/" />
+  <meta property="og:title" content="The 25-Year+ Dev — Independent AI & Creative Software Studio" />
+  <meta property="og:description" content="Local-first AI creative studios and motion graphics tools engineered with 25+ years of software experience." />
+  <meta property="og:image" content="https://hiuuu.github.io/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hiuuu.github.io/assets/og-banner.jpg" />  
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The 25-Year+ Dev — Independent AI & Creative Software Studio</title>
   <meta name="description" content="Local-first AI creative studios and motion graphics tools engineered with 25+ years of software experience. Free under Apache 2.0 / MIT licenses." />
@@ -716,6 +726,78 @@
     }
 
     .footer-links a:hover { color: var(--text); }
+
+    /* Brand Logo Image */
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      display: block;
+    }
+
+    /* App UI Screenshot Frame */
+    .ui-shot {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0c0c0e;
+      margin-bottom: 18px;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 9;
+    }
+
+    .ui-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .ui-shot:hover img {
+      transform: scale(1.03);
+    }
+
+    .ui-shot-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
   </style>
 </head>
 <body>
@@ -724,7 +806,7 @@
   <nav>
     <div class="container nav-inner">
       <a href="/" class="brand">
-        <span class="brand-mark">25+</span>
+        <img src="/assets/logo.png" alt="The 25-Year+ Dev" class="brand-logo" />
         <span>The 25-Year+ Dev</span>
       </a>
       <div class="nav-links">
@@ -807,6 +889,10 @@
             <p class="product-desc">
               All-in-one desktop creative suite combining cloud GPU render workflows, prompt engineering, smart media analysis, offline utilities, and a built-in video editor.
             </p>
+            <div class="ui-shot" onclick="openLightbox('/assets/ai-studio-ui.png', 'H.Z. AI Studio Interface')">
+              <img src="/assets/ai-studio-ui.png" alt="H.Z. AI Studio Desktop Interface" loading="lazy" />
+              <span class="ui-shot-badge mono">Click to expand</span>
+            </div>            
             <div class="spec-window">
               <div class="spec-window-bar">
                 <div class="window-dots"><span></span><span></span><span></span></div>
@@ -856,6 +942,10 @@
             <p class="product-desc">
               100% free, offline motion graphics &amp; animated subtitle studio engineered for video editors using Premiere Pro, DaVinci Resolve, and CapCut.
             </p>
+           <div class="ui-shot" onclick="openLightbox('/assets/motion-forge-ui.png', 'H.Z. Motion Forge Studio Interface')">
+              <img src="/assets/motion-forge-ui.png" alt="H.Z. Motion Forge Studio Interface" loading="lazy" />
+              <span class="ui-shot-badge mono">Click to expand</span>
+            </div>            
             <div class="spec-window">
               <div class="spec-window-bar">
                 <div class="window-dots"><span></span><span></span><span></span></div>
@@ -980,7 +1070,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="/" class="brand">
-          <span class="brand-mark">25+</span>
+          <img src="/assets/logo.png" alt="The 25-Year+ Dev" class="brand-logo" />
           <span>The 25-Year+ Dev</span>
         </a>
         <p>Engineered by Hamed Zandieh. Software released under Apache 2.0 / MIT / GPL licenses. &copy; 2026.</p>
@@ -1060,5 +1150,23 @@
     hydrateRelease("HZ-AI-Studio-Releases", "ver-aistudio", "date-aistudio");
     hydrateRelease("HZ-Motion-Forge-Releases", "ver-motionforge", "date-motionforge");
   </script>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <script>
+    function openLightbox(src, alt) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      img.src = src;
+      img.alt = alt;
+      lb.classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>  
 </body>
 </html>
