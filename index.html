@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buy Credits | H.Z. AI Studio</title>
+  <title>The 25-Year+ Dev | Free AI & Web Apps</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -14,510 +14,421 @@
       --accent: #00d4ff;
       --accent-hover: #38bdf8;
       --success: #10b981;
-      --error: #ef4444;
-      --warn: #f59e0b;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 28px 16px 64px;
+      padding: 0 16px 64px;
     }
 
-    .container { max-width: 680px; margin: 0 auto; }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
 
-    header { text-align: center; margin-bottom: 26px; }
-    .back-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; }
-    .back-link:hover { color: var(--accent); }
-    h1 { font-size: 1.95rem; margin: 8px 0 6px; font-weight: 800; }
-    h1 span { color: var(--accent); }
-    .subtitle { color: var(--muted); font-size: 0.94rem; }
+    header {
+      text-align: center;
+      padding: 72px 0 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    label {
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
       font-weight: 600;
-    }
-
-    .uid-badge {
-      font-size: 0.74rem;
-      color: var(--success);
-      background: rgba(16, 185, 129, 0.14);
-      padding: 2px 8px;
-      border-radius: 999px;
-      display: none;
-    }
-
-    .uid-unlock {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.78rem;
-      cursor: pointer;
-      text-decoration: underline;
-      margin-left: 8px;
-    }
-
-    input, select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(248, 250, 252, 0.08);
       color: var(--text);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-      outline: none;
     }
-    input:focus, select:focus { border-color: var(--accent); }
-    input[readonly] { opacity: 0.85; border-color: rgba(16, 185, 129, 0.45); cursor: not-allowed; }
 
-    .pkg-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .tag-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .tag-soon {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
       margin-bottom: 20px;
     }
-    @media (max-width: 480px) {
-      .pkg-grid { grid-template-columns: 1fr; }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
     }
 
-    .pkg {
-      position: relative;
-      background: var(--bg);
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .wallet-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 14px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.15s;
-    }
-    .pkg:hover { border-color: rgba(0, 212, 255, 0.6); }
-    .pkg.active {
-      border-color: var(--accent);
-      background: rgba(0, 212, 255, 0.1);
-      box-shadow: 0 0 0 1px var(--accent);
+      border-radius: 16px;
+      padding: 24px;
     }
 
-    .pkg-popular {
-      position: absolute;
-      top: -10px;
-      right: 12px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-
-    .pkg-tier { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .pkg-credits { font-size: 1.2rem; font-weight: 800; margin: 2px 0; }
-    .pkg-price { font-size: 0.95rem; color: var(--accent); font-weight: 700; }
-
-    .alert-warn {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      font-size: 0.84rem;
-      color: #fde68a;
-    }
-    .alert-warn .fa-note {
-      direction: rtl;
-      text-align: right;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(245, 158, 11, 0.35);
-      font-family: Tahoma, "Segoe UI", sans-serif;
-      line-height: 1.7;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      background: var(--accent);
-      color: #0f172a;
-      transition: 0.15s;
-    }
-    .btn:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      margin-top: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-    }
-    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: transparent; }
-
-    .order-meta {
+    .wallet-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
       margin-bottom: 14px;
-      font-size: 0.85rem;
     }
-    .timer {
-      font-family: ui-monospace, monospace;
+
+    .wallet-network {
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--warn);
-      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--accent);
     }
 
     .qr-wrap {
       background: #ffffff;
-      width: 164px;
-      height: 164px;
       padding: 10px;
       border-radius: 12px;
-      margin: 14px auto;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .qr-wrap img { width: 144px; height: 144px; display: block; }
 
-    .copy-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .qr-wrap img {
+      width: 130px;
+      height: 130px;
+      display: block;
+    }
+
+    .address-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
       margin-bottom: 12px;
-      gap: 10px;
+      color: #e2e8f0;
+      text-align: center;
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem; word-break: break-all; }
-    .amount-highlight { font-size: 1.35rem; font-weight: 800; color: var(--accent); font-family: ui-monospace, monospace; }
 
-    .copy-mini {
+    .copy-btn {
+      width: 100%;
+      justify-content: center;
       background: rgba(0, 212, 255, 0.14);
       color: var(--accent);
       border: 1px solid rgba(0, 212, 255, 0.35);
-      border-radius: 8px;
-      padding: 7px 12px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.8rem;
-      white-space: nowrap;
     }
-    .copy-mini.copied { background: var(--success); color: #0f172a; border-color: var(--success); }
 
-    .msg { padding: 13px 14px; border-radius: 10px; margin-top: 14px; font-size: 0.9rem; display: none; }
-    .msg.error { display: block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid var(--error); }
-    .msg.success { display: block; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid var(--success); }
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
 
-    .hidden { display: none; }
-    .note { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; }
+    .copy-btn.copied {
+      background: var(--success);
+      color: #0f172a;
+      border-color: var(--success);
+    }
+
+    .warning-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <a class="back-link" href="https://hiuuu.github.io">&larr; Back to The 25-Year+ Dev</a>
-      <h1><span>H.Z. AI Studio</span> Credits</h1>
-      <p class="subtitle">Zero-fee instant crypto checkout &bull; USDT (TRC-20 &amp; ERC-20)</p>
+      <div class="badge">25+ Years of Coding • Free AI &amp; Web Apps</div>
+      <h1>The <span>25-Year+</span> Dev</h1>
+      <p class="subtitle">
+        No subscriptions, no bloat — just fast, free AI creative studios and web apps released under MIT, GPL &amp; Apache 2.0 licenses.
+      </p>
+      <div class="hero-buttons">
+        <a href="https://youtube.com/@25plusdev" target="_blank" class="btn btn-primary">Watch on YouTube (@25plusdev)</a>
+        <a href="#donate" class="btn btn-outline">Support via Crypto</a>
+        <a href="https://github.com/hiuuu" target="_blank" class="btn btn-outline">GitHub Profile</a>
+      </div>
     </header>
 
-    <!-- Step 1: Select Package & Create Order -->
-    <div class="card" id="step-1">
-      <label for="user-id">
-        <span>Account User ID / Email</span>
-        <span class="uid-badge" id="uid-badge">
-          Auto-filled from App
-          <button type="button" class="uid-unlock" onclick="unlockUid()">Change</button>
-        </span>
-      </label>
-      <input type="text" id="user-id" placeholder="Enter your H.Z. AI Studio User ID" autocomplete="off" required />
+    <section id="apps">
+      <h2 class="section-title">Free Apps &amp; Creative Studios</h2>
+      <p class="section-desc">Explore AI creative studios and web tools built for creators and developers.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">Apache 2.0</span>
+              <span class="tag tag-live">v2.5.0</span>
+            </div>
+            <h3>H.Z. Motion Forge Studio</h3>
+            <p>
+              Motion graphics studio packed with 100 unique templates, 12 themes, 18 subtitle presets, dark/light mode, and AI Copilot support.
+            </p>
+          </div>
+          <a href="https://github.com/hiuuu/HZ-Motion-Forge-Releases" target="_blank" class="card-link">Download Releases &rarr;</a>
+        </div>
 
-      <label>Select Credit Package</label>
-      <div class="pkg-grid" id="pkg-grid">
-        <div class="pkg" data-id="pack_1k">
-          <div class="pkg-tier">Test</div>
-          <div class="pkg-credits">1,000 Credits</div>
-          <div class="pkg-price">5 USDT</div>
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">Apache 2.0</span>
+              <span class="tag tag-live">v3.2.1</span>
+            </div>
+            <h3>H.Z. AI Studio</h3>
+            <p>
+              All-in-one AI studio featuring cloud render, prompt engineering, smart analyzer, offline tools, and video editor.
+            </p>
+          </div>
+          <a href="https://youtube.com/@25plusdev" target="_blank" class="card-link">Watch Demos on YouTube &rarr;</a>
         </div>
-        <div class="pkg" data-id="pack_2_5k">
-          <div class="pkg-tier">Basic</div>
-          <div class="pkg-credits">2,500 Credits</div>
-          <div class="pkg-price">10 USDT</div>
-        </div>
-        <div class="pkg active" data-id="pack_5k">
-          <span class="pkg-popular">POPULAR</span>
-          <div class="pkg-tier">Standard</div>
-          <div class="pkg-credits">5,000 Credits</div>
-          <div class="pkg-price">18 USDT</div>
-        </div>
-        <div class="pkg" data-id="pack_15k">
-          <div class="pkg-tier">Pro</div>
-          <div class="pkg-credits">15,000 Credits</div>
-          <div class="pkg-price">45 USDT</div>
-        </div>
-      </div>
 
-      <label for="network">USDT Network</label>
-      <select id="network">
-        <option value="TRC20">TRON (TRC-20) — Recommended (Lowest Fee)</option>
-        <option value="ERC20">Ethereum (ERC-20)</option>
-      </select>
-
-      <div class="alert-warn">
-        <div><strong>Important:</strong> Send from a personal wallet (e.g., Trust Wallet) so the <strong>exact</strong> decimal amount arrives without exchange withdrawal fee deductions.</div>
-        <div class="fa-note">
-          <strong>هشدار مهم برای کاربران ایرانی:</strong> هرگز مستقیماً از صرافی‌های ایرانی (نوبیتکس، والکس، بیت‌پین و...) واریز نکنید. ابتدا تتر را به کیف پول شخصی خود (مثل Trust Wallet) منتقل کرده و سپس دقیقاً مبلغ اعشاری نمایش‌داده‌شده را واریز کنید.
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">Web App</span>
+              <span class="tag tag-soon">Coming Soon</span>
+            </div>
+            <h3>Virtual Fitting Room/Studio</h3>
+            <p>
+              Browser-based smart virtual fitting room designed to preview outfits quickly without heavy desktop software or monthly fees.
+            </p>
+          </div>
+          <a href="https://youtube.com/@25plusdev" target="_blank" class="card-link">Follow Launch Updates &rarr;</a>
         </div>
       </div>
+    </section>
 
-      <button class="btn" id="create-btn" onclick="createOrder()">Continue to Payment</button>
-      <div id="err-1" class="msg"></div>
-    </div>
+    <section id="donate">
+      <h2 class="section-title">Support via Crypto Donation</h2>
+      <p class="section-desc">
+        All tools are 100% free to use. If they saved you time or helped your projects, you can support future builds using the wallets below.
+      </p>
 
-    <!-- Step 2: Payment Details & Verify TxID -->
-    <div class="card hidden" id="step-2">
-      <div class="order-meta">
-        <span>Network: <strong id="pay-network" style="color:var(--accent);"></strong></span>
-        <span>Expires in: <span class="timer" id="pay-timer">30:00</span></span>
-      </div>
-
-      <div class="copy-row">
-        <div>
-          <div style="font-size:0.74rem; color:var(--muted);">SEND EXACT AMOUNT (USDT)</div>
-          <div class="amount-highlight" id="pay-amount"></div>
+      <div class="wallet-grid">
+        <div class="wallet-card">
+          <div class="wallet-header">
+            <strong>TRON / USDT</strong>
+            <span class="wallet-network">TRC-20</span>
+          </div>
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=TF5KYwqDXHGTa7QKPxAS5xtfVjX3dMwQwz" alt="TRC-20 QR Code" />
+          </div>
+          <div class="address-box" id="trc20-addr">TF5KYwqDXHGTa7QKPxAS5xtfVjX3dMwQwz</div>
+          <button class="btn copy-btn" onclick="copyAddress('trc20-addr', this)">Copy TRC-20 Address</button>
+          <p class="warning-note">Make sure to select the <strong>TRON (TRC-20)</strong> network.</p>
         </div>
-        <button class="copy-mini" onclick="copyText('pay-amount', this)">Copy Amount</button>
+
+        <div class="wallet-card">
+          <div class="wallet-header">
+            <strong>ETH / USDT</strong>
+            <span class="wallet-network">ERC-20</span>
+          </div>
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=0x2C88B04f6457B06e01B6Ce8150Ad79b784c9DC08" alt="ERC-20 QR Code" />
+          </div>
+          <div class="address-box" id="erc20-addr">0x2C88B04f6457B06e01B6Ce8150Ad79b784c9DC08</div>
+          <button class="btn copy-btn" onclick="copyAddress('erc20-addr', this)">Copy ERC-20 Address</button>
+          <p class="warning-note">Make sure to select the <strong>Ethereum (ERC-20)</strong> network.</p>
+        </div>
       </div>
+    </section>
 
-      <div class="qr-wrap">
-        <img id="pay-qr" src="" alt="Wallet QR Code" />
-      </div>
-
-      <div class="copy-row">
-        <div class="mono" id="pay-address"></div>
-        <button class="copy-mini" onclick="copyText('pay-address', this)">Copy Address</button>
-      </div>
-
-      <p class="note">Do NOT round the amount. The unique decimal identifies your order automatically.</p>
-
-      <div style="margin-top:20px;">
-        <label for="tx-id">Transaction Hash (TxID)</label>
-        <input type="text" id="tx-id" placeholder="Paste your TxID here after sending..." autocomplete="off" />
-        <button class="btn" id="verify-btn" onclick="verifyOrder()">Verify Payment &amp; Add Credits</button>
-        <button class="btn btn-outline" id="reset-btn" onclick="resetOrder()">Cancel / New Order</button>
-      </div>
-
-      <div id="msg-2" class="msg"></div>
-    </div>
+    <footer>
+      <p>Built by <strong>Hamed Zandieh</strong> &bull; <a href="mailto:hamed.zandieh@gmail.com">hamed.zandieh@gmail.com</a></p>
+      <p style="margin-top: 6px;">&copy; 2026 The 25-Year+ Dev &bull; MIT / GPL / Apache 2.0</p>
+    </footer>
   </div>
 
   <script>
-    const API_BASE = "https://talkshow-gateway-997005639748.asia-south2.run.app";
-
-    let selectedPkg = "pack_5k";
-    let currentOrderId = null;
-    let timerInterval = null;
-
-    // Auto-fill ?uid=... from H.Z. AI Studio
-    (function initUid() {
-      const params = new URLSearchParams(window.location.search);
-      const uid = params.get("uid");
-      if (uid && uid.trim()) {
-        const input = document.getElementById("user-id");
-        input.value = uid.trim();
-        input.readOnly = true;
-        document.getElementById("uid-badge").style.display = "inline-flex";
-      }
-    })();
-
-    function unlockUid() {
-      const input = document.getElementById("user-id");
-      input.readOnly = false;
-      input.focus();
-      document.getElementById("uid-badge").style.display = "none";
-    }
-
-    // Package selection
-    document.querySelectorAll(".pkg").forEach(el => {
-      el.addEventListener("click", () => {
-        document.querySelectorAll(".pkg").forEach(p => p.classList.remove("active"));
-        el.classList.add("active");
-        selectedPkg = el.dataset.id;
-      });
-    });
-
-    function startTimer(expiresAtRaw) {
-      if (timerInterval) clearInterval(timerInterval);
-      const expiresSec = expiresAtRaw > 1e12 ? Math.floor(expiresAtRaw / 1000) : expiresAtRaw;
-      const timerEl = document.getElementById("pay-timer");
-
-      function tick() {
-        const diff = expiresSec - Math.floor(Date.now() / 1000);
-        if (diff <= 0) {
-          timerEl.innerText = "Expired";
-          timerEl.style.color = "#ef4444";
-          clearInterval(timerInterval);
-          return;
-        }
-        const m = String(Math.floor(diff / 60)).padStart(2, "0");
-        const s = String(diff % 60).padStart(2, "0");
-        timerEl.innerText = `${m}:${s}`;
-        timerEl.style.color = diff < 300 ? "#ef4444" : "#f59e0b";
-      }
-
-      tick();
-      timerInterval = setInterval(tick, 1000);
-    }
-
-    async function createOrder() {
-      const userId = document.getElementById("user-id").value.trim();
-      const network = document.getElementById("network").value;
-      const errBox = document.getElementById("err-1");
-      errBox.style.display = "none";
-
-      if (!userId) {
-        errBox.className = "msg error";
-        errBox.innerText = "Please enter your Account User ID / Email.";
-        return;
-      }
-
-      const btn = document.getElementById("create-btn");
-      btn.disabled = true;
-      btn.innerText = "Creating Order...";
-
-      try {
-        const res = await fetch(`${API_BASE}/api/pay/create`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            user_id: userId,
-            package_id: selectedPkg,
-            network: network
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Failed to create order.");
-
-        currentOrderId = data.order_id;
-        document.getElementById("pay-network").innerText = `USDT (${data.network})`;
-        document.getElementById("pay-amount").innerText = data.expected_amount;
-        document.getElementById("pay-address").innerText = data.wallet_address;
-        document.getElementById("pay-qr").src =
-          `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(data.wallet_address)}`;
-
-        if (data.expires_at) startTimer(data.expires_at);
-
-        document.getElementById("step-1").classList.add("hidden");
-        document.getElementById("step-2").classList.remove("hidden");
-      } catch (e) {
-        errBox.className = "msg error";
-        errBox.innerText = e.message;
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Continue to Payment";
-      }
-    }
-
-    async function verifyOrder() {
-      const txId = document.getElementById("tx-id").value.trim();
-      const msgBox = document.getElementById("msg-2");
-      msgBox.style.display = "none";
-
-      if (!txId || txId.length < 20) {
-        msgBox.className = "msg error";
-        msgBox.innerText = "Please paste a valid Transaction Hash (TxID).";
-        return;
-      }
-
-      const btn = document.getElementById("verify-btn");
-      btn.disabled = true;
-      btn.innerText = "Verifying on Blockchain...";
-
-      try {
-        const res = await fetch(`${API_BASE}/api/pay/verify`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            order_id: currentOrderId,
-            tx_id: txId
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || data.ok === false) {
-          throw new Error(data.detail || "Transaction not confirmed yet. Wait 1-2 minutes and retry.");
-        }
-
-        if (timerInterval) clearInterval(timerInterval);
-        const added = Number(data.credits_added || 0).toLocaleString();
-        const balance = Number(data.new_balance || 0).toLocaleString();
-
-        msgBox.className = "msg success";
-        msgBox.innerHTML =
-          `<strong>Payment Confirmed!</strong><br>` +
-          `Added: <strong>+${added} Credits</strong> to <code>${data.user_id}</code><br>` +
-          `New Balance: <strong>${balance} Credits</strong>`;
-
-        btn.innerText = "Payment Verified";
-        document.getElementById("tx-id").readOnly = true;
-      } catch (e) {
-        msgBox.className = "msg error";
-        msgBox.innerText = e.message;
-        btn.disabled = false;
-        btn.innerText = "Verify Payment & Add Credits";
-      }
-    }
-
-    function resetOrder() {
-      if (timerInterval) clearInterval(timerInterval);
-      currentOrderId = null;
-      const txInput = document.getElementById("tx-id");
-      txInput.value = "";
-      txInput.readOnly = false;
-      const verifyBtn = document.getElementById("verify-btn");
-      verifyBtn.disabled = false;
-      verifyBtn.innerText = "Verify Payment & Add Credits";
-      document.getElementById("msg-2").style.display = "none";
-      document.getElementById("step-2").classList.add("hidden");
-      document.getElementById("step-1").classList.remove("hidden");
-    }
-
-    function copyText(id, btn) {
-      const txt = document.getElementById(id).innerText.trim();
-      navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.innerText;
-        btn.innerText = "Copied!";
-        btn.classList.add("copied");
+    function copyAddress(elementId, button) {
+      const address = document.getElementById(elementId).innerText.trim();
+      navigator.clipboard.writeText(address).then(() => {
+        const originalText = button.innerText;
+        button.innerText = "Copied!";
+        button.classList.add("copied");
         setTimeout(() => {
-          btn.innerText = old;
-          btn.classList.remove("copied");
-        }, 1600);
+          button.innerText = originalText;
+          button.classList.remove("copied");
+        }, 1800);
       });
     }
   </script>
