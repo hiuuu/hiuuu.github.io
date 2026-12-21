@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 25-Year+ Dev | Free Open-Source AI & Web Apps</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00d4ff;
+      --accent-hover: #38bdf8;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding: 72px 0 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section Headings */
+    section {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    /* Apps Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(248, 250, 252, 0.08);
+      color: var(--text);
+    }
+
+    .tag-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .tag-soon {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Donate Section */
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .wallet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .wallet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .wallet-network {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--accent);
+    }
+
+    .qr-wrap {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-wrap img {
+      width: 130px;
+      height: 130px;
+      display: block;
+    }
+
+    .address-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .copy-btn {
+      width: 100%;
+      justify-content: center;
+      background: rgba(0, 212, 255, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      color: #0f172a;
+      border-color: var(--success);
+    }
+
+    .warning-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">25+ Years of Coding • Free &amp; Open-Source</div>
+      <h1>The <span>25-Year+</span> Dev</h1>
+      <p class="subtitle">
+        No subscriptions, no bloat — just fast, open-source AI creative studios and web apps released under MIT, GPL &amp; Apache 2.0 licenses.
+      </p>
+      <div class="hero-buttons">
+        <a href="https://youtube.com/@25plusdev" target="_blank" class="btn btn-primary">Watch on YouTube (@25plusdev)</a>
+        <a href="#donate" class="btn btn-outline">Support via Crypto</a>
+        <a href="https://github.com/hiuuu" target="_blank" class="btn btn-outline">GitHub Profile</a>
+      </div>
+    </header>
+
+    <section id="apps">
+      <h2 class="section-title">Free &amp; Open-Source Apps</h2>
+      <p class="section-desc">Explore creative studios and web tools built for creators and developers.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">Apache 2.0</span>
+              <span class="tag tag-live">v2.5.0 Live</span>
+            </div>
+            <h3>H.Z. Motion Forge Studio</h3>
+            <p>
+              Motion graphics studio packed with 100 unique templates, 12 themes, 18 subtitle presets, dark/light mode, and AI Copilot support.
+            </p>
+          </div>
+          <a href="https://github.com/hiuuu/HZ-Motion-Forge-Releases" target="_blank" class="card-link">Download Releases &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">Open-Source</span>
+              <span class="tag tag-soon">Coming Soon</span>
+            </div>
+            <h3>HZ.AI TalkShow Studio</h3>
+            <p>
+              Create multi-character AI talk show workflows, scripts, and studio scenes directly from a streamlined creative interface.
+            </p>
+          </div>
+          <a href="https://youtube.com/@25plusdev" target="_blank" class="card-link">Watch Demos on YouTube &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">Open-Source</span>
+              <span class="tag tag-soon">Coming Soon</span>
+            </div>
+            <h3>Virtual Fitting Room Studio</h3>
+            <p>
+              Browser-based smart virtual fitting room designed to preview outfits quickly without heavy desktop software or monthly fees.
+            </p>
+          </div>
+          <a href="https://youtube.com/@25plusdev" target="_blank" class="card-link">Follow Launch Updates &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate">
+      <h2 class="section-title">Support via Crypto Donation</h2>
+      <p class="section-desc">
+        All tools are 100% free and open-source. If they saved you time or helped your projects, you can support future builds using the wallets below.
+      </p>
+
+      <div class="wallet-grid">
+        <!-- TRON / USDT TRC-20 -->
+        <div class="wallet-card">
+          <div class="wallet-header">
+            <strong>TRON / USDT</strong>
+            <span class="wallet-network">TRC-20</span>
+          </div>
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=TF5KYwqDXHGTa7QKPxAS5xtfVjX3dMwQwz" alt="TRC-20 QR Code" />
+          </div>
+          <div class="address-box" id="trc20-addr">TF5KYwqDXHGTa7QKPxAS5xtfVjX3dMwQwz</div>
+          <button class="btn copy-btn" onclick="copyAddress('trc20-addr', this)">Copy TRC-20 Address</button>
+          <p class="warning-note">Make sure to select the <strong>TRON (TRC-20)</strong> network.</p>
+        </div>
+
+        <!-- ETH / USDT ERC-20 -->
+        <div class="wallet-card">
+          <div class="wallet-header">
+            <strong>ETH / USDT</strong>
+            <span class="wallet-network">ERC-20</span>
+          </div>
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=0x2C88B04f6457B06e01B6Ce8150Ad79b784c9DC08" alt="ERC-20 QR Code" />
+          </div>
+          <div class="address-box" id="erc20-addr">0x2C88B04f6457B06e01B6Ce8150Ad79b784c9DC08</div>
+          <button class="btn copy-btn" onclick="copyAddress('erc20-addr', this)">Copy ERC-20 Address</button>
+          <p class="warning-note">Make sure to select the <strong>Ethereum (ERC-20)</strong> network.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built by <strong>Hamed Zandieh</strong> &bull; <a href="mailto:hamed.zandieh@gmail.com">hamed.zandieh@gmail.com</a></p>
+      <p style="margin-top: 6px;">&copy; 2026 The 25-Year+ Dev &bull; Open-Source under MIT / GPL / Apache 2.0</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyAddress(elementId, button) {
+      const address = document.getElementById(elementId).innerText.trim();
+      navigator.clipboard.writeText(address).then(() => {
+        const originalText = button.innerText;
+        button.innerText = "Copied!";
+        button.classList.add("copied");
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.classList.remove("copied");
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
