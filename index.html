@@ -312,6 +312,32 @@
       color: var(--accent);
       text-decoration: none;
     }
+
+.card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-credits {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-credits:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }    
   </style>
 </head>
 <body>
@@ -347,19 +373,22 @@
           <a href="https://github.com/hiuuu/HZ-Motion-Forge-Releases" target="_blank" class="card-link">Download Releases &rarr;</a>
         </div>
 
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag">Apache 2.0</span>
-              <span class="tag tag-live">v3.2.1</span>
-            </div>
-            <h3>H.Z. AI Studio</h3>
-            <p>
-              All-in-one AI studio featuring cloud render, prompt engineering, smart analyzer, offline tools, and video editor.
-            </p>
-          </div>
-          <a href="https://youtube.com/@25plusdev" target="_blank" class="card-link">Watch Demos on YouTube &rarr;</a>
+<div class="card">
+      <div>
+        <div class="card-top">
+          <span class="tag">Apache 2.0</span>
+          <span class="tag tag-live">v3.2.1</span>
         </div>
+        <h3>H.Z. AI Studio</h3>
+        <p>
+          All-in-one AI studio featuring cloud render, prompt engineering, smart analyzer, offline tools, and video editor.
+        </p>
+      </div>
+      <div class="card-actions">
+        <a href="https://github.com/hiuuu/HZ-AI-Studio-Releases" target="_blank" class="card-link">Download Releases &rarr;</a>
+        <a href="/pay" class="btn-credits">Buy Credits</a>
+      </div>
+    </div>
 
         <div class="card">
           <div>
