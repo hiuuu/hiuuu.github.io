@@ -12,7 +12,7 @@ Official landing page, software hub, and self-service credit portal for **The 25
 
 ## Featured Projects
 - **[H.Z. AI Studio](https://github.com/hiuuu/HZ-AI-Studio-Releases)** (`v3.2.5`, Apache 2.0) — All-in-one portable AI studio featuring cloud render workflows, prompt engineering, smart analyzer, offline AI tools, and a built-in video editor. Supports instant USDT credit top-ups and new account token creation via [hiuuu.github.io/pay](https://hiuuu.github.io/pay).
-- **[H.Z. Motion Forge Studio](https://github.com/hiuuu/HZ-Motion-Forge-Releases)** (`v2.5.0`, Apache 2.0) — Offline motion graphics studio packed with 100 unique templates, 12 themes, 18 subtitle presets, dark/light mode, and AI Copilot support.
+- **[H.Z. Motion Forge Studio](https://github.com/hiuuu/HZ-Motion-Forge-Releases)** (`v2.7.0`, Apache 2.0) — Offline motion graphics studio packed with 100 unique templates, 12 themes, 18 subtitle presets, dark/light mode, and AI Copilot support.
 - **Virtual Fitting Room/Studio** *(Coming Soon)* — Browser-based smart virtual fitting room.
 
 ## Repository Structure
